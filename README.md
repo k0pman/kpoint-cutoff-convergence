@@ -1,9 +1,9 @@
 # KPoint_Cutoff Convergence
 
 A reusable, system-agnostic **plane-wave cut-off and k-point convergence test**
-workflow for **CASTEP / Materials Studio** DFT. This repository is an
-[OpenCode](https://opencode.ai) skill with a full command-line engine: give it
-one relaxed structure and it produces convergence sweeps, a recommendation, and
+workflow for **CASTEP / Materials Studio** DFT — a self-contained tool with a
+command-line engine plus an AI-agent skill guide (`SKILL.md`). Give it one
+relaxed structure and it produces convergence sweeps, a recommendation, and
 publication-quality plots.
 
 ## What it does
@@ -23,7 +23,7 @@ Nothing is hard-coded to a particular compound, cell, or element.
 
 ```
 kpoint-cutoff-convergence/
-  SKILL.md                  # the OpenCode skill (workflow documentation)
+  SKILL.md                  # the agent skill guide (workflow documentation)
   README.md
   scripts/
     convergence.py          # canonical engine: setup / run / collect / analyze / plot
@@ -59,23 +59,26 @@ RunMatScript.bat scripts/ms_convergence.pl --structure structure.xsd \
   --kseps 0.08,0.06,0.05,0.04,0.03 --fixed-cutoff 900 --fixed-ksep 0.04
 ```
 
-## Installing as an OpenCode skill
+## Installing as an AI-agent skill
 
-Copy this repository into your OpenCode skills directory (note: OpenCode
-supports spaces in skill folder names):
+`SKILL.md` uses the widely supported skill frontmatter format
+(`name` + `description`). Drop the folder into whichever agent you use:
 
-- **Project-local:** `<project>/.opencode/skills/KPoint_Cutoff Convergence/`
-- **Global:** `~/.config/opencode/skills/KPoint_Cutoff Convergence/`
+| agent | where |
+| --- | --- |
+| OpenCode | `~/.config/opencode/skills/` or `<project>/.opencode/skills/` |
+| Claude Code | `~/.claude/skills/` or `<project>/.claude/skills/` |
+| Cursor | copy `SKILL.md` into a `.cursor/rules/` file |
+| any other agent | paste `SKILL.md` into your system prompt, or ask it to read the file |
 
 Or clone it:
 
 ```bash
-git clone https://github.com/k0pman/kpoint-cutoff-convergence.git \
-  "~/.config/opencode/skills/KPoint_Cutoff Convergence"
+git clone https://github.com/k0pman/kpoint-cutoff-convergence.git
 ```
 
-The skill activates whenever you ask an agent to run cut-off or k-point
-convergence tests with CASTEP / Materials Studio.
+No agent is required: the Python engine (`scripts/convergence.py`) runs
+standalone from the command line as shown above.
 
 ## Requirements
 

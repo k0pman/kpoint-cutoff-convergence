@@ -195,7 +195,7 @@ a small CSV and reuse the plotting/analysis logic).
 | --- | --- | --- |
 | soft oxides / large cells (>10 Å) | 400–800 | 2×2×2 → 6×6×6, or 0.08 → 0.03 1/Å |
 | 3d transition-metal oxides | 600–1000 | 4×4×4 → 10×10×10 |
-| H-rich / first-row hydrides | 800–1200 | 4×4×4 → 8×8×8 |
+| Light-element compounds | 800–1200 | 4×4×4 → 8×8×8 |
 | metals | 600–1000 | 8×8×8 → 16×16×16 + smearing |
 
 Rules of thumb:

@@ -1,0 +1,45 @@
+# Universal CASTEP plane-wave cutoff / k-point convergence test.
+# Copy to config.yaml and edit the bolded items for your system.
+
+structure: structure.cif         # any .cif (native, symmetry-expanded) or .cell; export .xsd first
+workdir: convergence
+
+# How CASTEP is launched on this machine:
+castep_command: castep.serial    # serial: "castep.serial"
+                                 # MPI:    "mpirun -np 8 castep.mpi"
+                                 # SLURM:  "srun -n 32 castep.mpi"
+functional: PBE
+task: Energy
+spin_polarized: false
+elec_energy_tol: 1.0e-6
+max_scf_cycles: 200
+
+# Any extra CASTEP .param keywords (math: units included verbatim).
+# Typical for metals:
+# extra_param:
+#   smearing_width: 0.1 eV
+#   metals_method: dm
+#   fix_occupancy: false
+extra_param: {}
+
+# Pass 1: vary the basis-set cutoff while holding the k-grid fixed.
+cutoff:
+  values: [400, 500, 600, 700, 800, 900, 1000]
+  fixed_kpoints: [6, 6, 6]
+
+# Pass 2: vary k-point sampling while holding the cutoff fixed.
+kpoints:
+  mode: grid                     # grid | spacing
+  values: [[2,2,2],[3,3,3],[4,4,4],[5,5,5],[6,6,6],[8,8,8]]
+  fixed_cutoff: 900
+  # For mode: spacing, values are separations in 1/Angstrom, e.g.:
+  # mode: spacing
+  # values: [0.08, 0.06, 0.05, 0.04, 0.03]
+
+# A point is accepted when |dE| <= this value vs. the reference, and so are
+# every finer points. 1 meV/atom is a common production target.
+tolerance_mev_per_atom: 1.0
+
+run:
+  parallel_jobs: 1               # concurrent CASTEP jobs; do not oversubscribe cores
+  timeout_seconds: 0             # 0 = no timeout

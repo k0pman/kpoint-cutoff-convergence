@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+
+# User config (copy from config.example.* first)
+config.yaml
+config.json
+
+# Generated convergence artifacts
+workdir/
+convergence/
+manifest.json
+results.csv
+analysis.json
+convergence_report.md
+convergence.png
+convergence.pdf
+
+# CASTEP run outputs
+*.castep
+*.castep_bin
+*.bands
+*.check
+*.stdout
+*.stderr
+*.geom

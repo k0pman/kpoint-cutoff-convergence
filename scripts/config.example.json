@@ -1,0 +1,25 @@
+{
+  "structure": "structure.cif",
+  "workdir": "convergence",
+  "castep_command": "castep.serial",
+  "functional": "PBE",
+  "task": "Energy",
+  "spin_polarized": false,
+  "elec_energy_tol": 1e-6,
+  "max_scf_cycles": 200,
+  "extra_param": {},
+  "cutoff": {
+    "values": [400, 500, 600, 700, 800, 900, 1000],
+    "fixed_kpoints": [6, 6, 6]
+  },
+  "kpoints": {
+    "mode": "grid",
+    "values": [[2, 2, 2], [3, 3, 3], [4, 4, 4], [5, 5, 5], [6, 6, 6], [8, 8, 8]],
+    "fixed_cutoff": 900
+  },
+  "tolerance_mev_per_atom": 1.0,
+  "run": {
+    "parallel_jobs": 1,
+    "timeout_seconds": 0
+  }
+}

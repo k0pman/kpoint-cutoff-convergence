@@ -100,3 +100,7 @@ standalone from the command line as shown above.
 
 See `references/methodology.md` and `SKILL.md` for full details, sweep-range
 guidance per material class, and pitfalls.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
